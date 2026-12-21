@@ -38,6 +38,7 @@ export default function App() {
   useRevealObserver();
 
   const [galleryFilter, setGalleryFilter] = useState('all');
+  const [mobilePriceTab, setMobilePriceTab] = useState(PRICE_CATEGORIES[0].id);
   const [lightboxIndex, setLightboxIndex] = useState(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -132,11 +133,9 @@ export default function App() {
           <div className="hero__split">
             <div className="hero__left">
               <div className="hero__kicker">
-                <span>Череповец</span>
+                <span>Череповец · {BUSINESS.streetShort}</span>
                 <span className="dot" aria-hidden="true" />
-                <span>{BUSINESS.streetShort}</span>
-                <span className="dot" aria-hidden="true" />
-                <span>Ежедневно {BUSINESS.hoursShort}</span>
+                <span>{BUSINESS.hoursShort}</span>
               </div>
 
               <h1 className="poster-title hero__title">
@@ -235,9 +234,30 @@ export default function App() {
               </div>
             </div>
 
+            {/* Mobile category tabs (hidden on desktop where all 3 columns sit side-by-side) */}
+            <div className="price-tabs-mobile" role="tablist" aria-label="Категории услуг">
+              {PRICE_CATEGORIES.map((category) => (
+                <button
+                  key={category.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={mobilePriceTab === category.id}
+                  className={`price-tab-btn ${mobilePriceTab === category.id ? 'is-active' : ''}`}
+                  onClick={() => setMobilePriceTab(category.id)}
+                >
+                  {category.title}
+                </button>
+              ))}
+            </div>
+
             <div className="price-board" data-reveal="">
               {PRICE_CATEGORIES.map((category) => (
-                <div key={category.id} className="price-col">
+                <div
+                  key={category.id}
+                  className={`price-col ${
+                    mobilePriceTab === category.id ? 'is-mobile-active' : ''
+                  }`}
+                >
                   <h3 className="price-col__title">{category.title}</h3>
                   <ul className="price-col__list">
                     {category.items.map((item) => (
@@ -260,7 +280,7 @@ export default function App() {
                     ))}
                   </ul>
                   {category.id === 'combos' && (
-                    <div className="price-col__stamp">
+                    <div className="price-col__stamp price-col__stamp--desktop">
                       <p className="price-col__stamp-title">Подарочный сертификат</p>
                       <p className="price-col__stamp-text">
                         Оформляем на любую услугу или сумму — можно забрать в зале
@@ -278,6 +298,18 @@ export default function App() {
                   )}
                 </div>
               ))}
+            </div>
+
+            <div className="price-cert-mobile">
+              <span>Подарочные сертификаты на любую услугу — в зале на Шекснинском, 23.</span>
+              <a
+                href={BUSINESS.bookingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-underline"
+              >
+                Записаться в YCLIENTS →
+              </a>
             </div>
           </div>
         </section>
@@ -381,20 +413,25 @@ export default function App() {
               </a>
             </div>
 
-            <div className="reviews-feed">
-              {REVIEWS.map((review) => (
-                <article key={review.id} className="quote-row" data-reveal="">
-                  <blockquote className="quote-row__text">
-                    «{review.text}»
-                  </blockquote>
-                  <footer className="quote-row__meta">
-                    <span className="quote-row__author">{review.author}</span>
-                    <span className="quote-row__date">
-                      {review.date} · {review.rating}
-                    </span>
-                  </footer>
-                </article>
-              ))}
+            <div className="reviews-feed-wrap" data-reveal="">
+              <div className="reviews-feed">
+                {REVIEWS.map((review) => (
+                  <article key={review.id} className="quote-row">
+                    <blockquote className="quote-row__text">
+                      «{review.text}»
+                    </blockquote>
+                    <footer className="quote-row__meta">
+                      <span className="quote-row__author">{review.author}</span>
+                      <span className="quote-row__date">
+                        {review.date} · {review.rating}
+                      </span>
+                    </footer>
+                  </article>
+                ))}
+              </div>
+              <p className="reviews-swipe-hint" aria-hidden="true">
+                Листайте отзывы в сторону →
+              </p>
             </div>
           </div>
         </section>
