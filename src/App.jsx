@@ -320,7 +320,7 @@ export default function App() {
             <div className="photo-wall" data-reveal="">
               {visibleGallery.map((item, idx) => (
                 <figure
-                  key={`${galleryFilter}-${item.id}`}
+                  key={item.id}
                   className={`photo-tile ${
                     galleryFilter === 'works' ? 'col-4' : item.span
                   }`}
